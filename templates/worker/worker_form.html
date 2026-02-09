@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}worker{% endblock %}
+{% block content %}
+<div>
+    <h2>{{form.instance.pk|yesno:"update worker,create new worker"}}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{form.as_p}}
+        {% if form.instance.pk %}
+        <button type="submit" class="btn btn-primary">+ update worker  </button>
+        {% else %}
+        <button type="submit" class="btn btn-success">+ Add new worker</button>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}

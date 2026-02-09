@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background: url('/static/images/storebg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+  }
+ 
+  .login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    backdrop-filter: blur(4px);
+  }
+
+  .login-card {
+    background-color: rgba(0, 0, 0, 0.75);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 255, 128, 0.3);
+    width: 100%;
+    max-width: 400px;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #00ffcc;
+    text-shadow: 0 0 5px #00ffcc;
+  }
+
+  .form-control {
+    background-color: #2c2c2c;
+    border: none;
+    color: #fff;
+    border-radius: 6px;
+  }
+
+  .form-control:focus {
+    box-shadow: 0 0 5px #00ffcc;
+  }
+
+  .btn-success {
+    background-color: #00ffcc;
+    color: #000;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+  }
+
+  .btn-success:hover {
+    background-color: #00e6b8;
+  }
+
+  .alert-danger {
+    background-color: #ff4c4c;
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 0 10px #ff4c4c;
+  }
+</style>
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <h2>Login</h2>
+
+    {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success w-100">Login</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

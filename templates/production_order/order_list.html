@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+   
+{% block title %}Orders{% endblock %}
+
+{% block content %}
+<div>
+    <h1>Orders</h1>
+    <a href="{% url 'order_create' %}" class="btn btn-success mb-4">+ Add New Order</a>
+    <table class="table table-striped table-hover align-middle">
+  <thead class="table-dark">
+    <tr>
+      <th>Order ID</th>
+      <th>Part</th>
+      <th>Quantity</th>
+      <th>Start Date</th>
+      <th>End Date</th>
+      <th>Machine</th>
+      <th>Worker</th>
+      <th class="text-center">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for order in orders %}
+    <tr>
+      <td><span class="badge bg-primary">{{ order.order_id }}</span></td>
+      <td>{{ order.part }}</td>
+      <td class="text-center">{{ order.quantity }}</td>
+      <td class="text-center">{{ order.start_date }}</td>
+      <td class="text-center">{{ order.end_date }}</td>
+      <td><span class="badge bg-info">{{ order.machine }}</span></td>
+      <td><span class="badge bg-secondary">{{ order.worker }}</span></td>
+      <td class="text-center">
+        <div class="d-flex justify-content-center gap-2">
+          <a href="{% url 'order_update' order.pk %}" class="btn btn-sm btn-outline-primary" title="Edit">
+            ✏️
+          </a>
+          <form action="{% url 'order_delete' order.pk %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this order?');" title="Delete">
+              🗑️
+            </button>
+          </form>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</div>
+{% endblock %}

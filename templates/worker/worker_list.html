@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+   
+{% block title %}Worker{% endblock %}
+
+{% block content %}
+<div>
+    <h1>Worker</h1>
+    <a href="{% url 'worker_create' %}" class="btn btn-success mb-4">+ Add New Worker</a>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+           <tr>
+                <th>Worker Name</th>
+                <th>Role</th>
+                <th class="text-center">Shift</th>
+                <th class="text-center">Action</th>
+           </tr> 
+        </thead>
+        <tbody>
+            {% for worker in workers %}
+            <tr>
+                <td>{{ worker.worker_name }}</td>
+                <td>{{ worker.role }}</td>
+                <td class="text-center">{{ worker.shift }}</td>
+                <td class="text-center">
+                    <a href="{% url 'worker_update' worker.pk %}" class="btn btn-sm btn-outline-primary" title="Edit">
+            ✏️
+          </a>
+                   <form action="{% url 'worker_delete' worker.pk %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this order?');" title="Delete">
+              🗑️
+            </button>
+          </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
